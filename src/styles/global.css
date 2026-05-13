@@ -1,0 +1,451 @@
+/* ===============================
+   RESET GLOBAL
+================================*/
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Arial;
+  background:#EFF9F0;
+  color:#474747;
+  line-height:1.6;
+}
+
+/* ===============================
+   PALETA DISTRITO028
+================================*/
+
+:root{
+  --primary:#800000;
+  --accent:#C10000;
+  --light:#EFF9F0;
+  --steel:#668080;
+  --dark:#474747;
+
+  --glass:rgba(255,255,255,0.35);
+}
+
+/* ===============================
+   CONTAINER
+================================*/
+
+.container{
+  max-width:1300px;
+  margin:auto;
+  padding:25px;
+}
+
+/* ===============================
+   HEADER
+================================*/
+
+.header{
+  background:var(--primary);
+  color:white;
+  padding:15px 25px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.menu{
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.logo{
+  font-size:30px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.header-right{
+  display:flex;
+  gap:10px;
+}
+
+.header input{
+  padding:8px 12px;
+  border:none;
+  border-radius:6px;
+}
+
+.header button{
+  background:var(--accent);
+  border:none;
+  color:white;
+  padding:8px 14px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* ===============================
+   HERO / MANCHETE PRINCIPAL
+================================*/
+
+.hero{
+  width:100%;
+  margin-bottom:50px;
+}
+
+.hero-main{
+  width:100%;
+  min-height:520px;
+
+  background:linear-gradient(
+      rgba(0,0,0,0.5),
+      rgba(0,0,0,0.6)
+    ),
+    url("https://picsum.photos/1600/900");
+
+  background-size:cover;
+  background-position:center;
+
+  border-radius:18px;
+  padding:60px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+
+  color:white;
+}
+
+.categoria{
+  font-size:14px;
+  color:white;
+  font-weight:bold;
+}
+
+/* ===============================
+   DESTAQUES LATERAIS
+================================*/
+
+.hero-side{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.side-card{
+  height:160px;
+  border-radius:16px;
+  background:var(--glass);
+  backdrop-filter:blur(12px);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-weight:bold;
+}
+
+/* ===============================
+   SEÇÃO TITULO
+================================*/
+
+.section-title{
+  font-size:28px;
+  font-weight:bold;
+  margin-bottom:25px;
+}
+
+/* ===============================
+   MOSAICO DE MATÉRIAS
+================================*/
+
+.featured-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:22px;
+  margin-bottom:25px;
+}
+
+.featured-card{
+  height:190px;
+  border-radius:16px;
+
+  background:var(--glass);
+  backdrop-filter:blur(14px);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-weight:bold;
+  font-size:18px;
+
+  transition:.3s;
+  cursor:pointer;
+}
+
+.featured-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ===============================
+   FOOTER INSTITUCIONAL
+================================*/
+
+.footer{
+  background:var(--dark);
+  color:white;
+  padding:40px 25px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:300px;
+}
+
+.footer h4{
+  margin-bottom:10px;
+}
+
+.footer a{
+  display:block;
+  color:#ddd;
+  text-decoration:none;
+  margin-bottom:6px;
+}
+
+.footer a:hover{
+  color:white;
+}
+
+.footer-bottom{
+  margin-top:30px;
+  border-top:1px solid #666;
+  padding-top:15px;
+  font-size:14px;
+}
+
+/* ===============================
+   LINKS
+================================*/
+
+a{
+  text-decoration:none;
+  color:var(--primary);
+}
+
+a:hover{
+  color:var(--accent);
+}
+
+/* ===============================
+   RESPONSIVO
+================================*/
+
+@media(max-width:900px){
+
+.hero{
+  grid-template-columns:1fr;
+}
+
+.logo{
+  font-size:22px;
+}
+
+.hero-main h2{
+  font-size:28px;
+}
+
+}
+
+@media(max-width:600px){
+
+.header{
+  flex-direction:column;
+  gap:10px;
+  align-items:flex-start;
+}
+
+.header-right{
+  width:100%;
+}
+
+.header input{
+  width:100%;
+}
+
+}
+
+.overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.4);
+  z-index:9;
+}
+
+.sidebar{
+  position:fixed;
+  top:0;
+  left:-35%;
+  width:35%;
+  height:100vh;
+
+  background:#800000;
+  color:white;
+
+  padding:30px;
+
+  transition:.4s ease;
+  z-index:10;
+}
+
+.sidebar.open{
+  left:0;
+}
+
+.sidebar nav{
+  margin-top:30px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.sidebar a{
+  color:white;
+  font-size:20px;
+}
+
+@media(max-width:900px){
+.sidebar{
+  width:75%;
+}
+}
+
+.featured-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+
+.news-card{
+  background:white;
+  border-radius:14px;
+  overflow:hidden;
+  cursor:pointer;
+
+  transition:.35s ease;
+  box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.news-card:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+.news-image{
+  height:160px;
+  background-size:cover;
+  background-position:center;
+
+  transition:.4s ease;
+}
+
+.news-card:hover .news-image{
+  transform:scale(1.1);
+}
+
+.news-content{
+  padding:15px;
+}
+
+.news-content h3{
+  font-size:18px;
+  margin-bottom:8px;
+  color:#474747;
+}
+
+.news-content p{
+  font-size:14px;
+  color:#668080;
+}
+
+.footer {
+  background-color: #800000;
+  color: white;
+  padding: 12px 40px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* parte superior */
+.footer-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.footer-logo {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.footer-title {
+  font-size: 14px;
+}
+
+/* parte inferior */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.logo img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.logo img {
+  height: clamp(32px, 4vw, 48px);
+  width: auto;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 12px 20px;
+}
+
+.menu {
+  justify-self: start;
+  cursor: pointer;
+}
+
+.header-right {
+  justify-self: end;
+  display: flex;
+  gap: 10px;
+}

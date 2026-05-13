@@ -1,0 +1,18 @@
+# ignora tudo
+*
+
+# permite pastas
+!*/
+
+# permite src
+!src/
+
+# permite arquivos dentro da src
+!src/**
+
+# opcional (recomendado)
+!.gitignore
+!README.md
+
+#node_modules
+node_modules/

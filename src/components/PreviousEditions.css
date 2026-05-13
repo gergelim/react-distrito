@@ -1,0 +1,71 @@
+.previous-editions {
+  padding: 20px 20px 0;
+  margin-bottom: 80px;
+}
+
+/* título */
+.section-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* área visível */
+.carousel-wrapper {
+  overflow: hidden;
+  position: relative;
+  padding: 10px 20px;
+}
+
+/* trilho do carrossel */
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  transition: transform 0.3s ease;
+}
+
+/* card vertical 9:16 */
+.edition-card {
+  width: 180px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.edition-card:hover {
+  transform: scale(1.05);
+}
+
+/* imagem placeholder 9:16 */
+.edition-image {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* efeito jornalístico */
+.edition-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.55),
+    transparent
+  );
+}
+
+/* texto */
+.edition-title {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: bold;
+}
